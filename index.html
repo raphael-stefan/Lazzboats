@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lazz Boat Services — Premium Boat Cleaning · Bay Area, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="assets/logo-icon.png" />
+<style>
+  :root{
+    --navy:#0A2351;
+    --navy-2:#102e63;
+    --ocean:#2066B0;
+    --sky:#5FA8E5;
+    --mist:#DCEBFA;
+    --pearl:#F5F7FA;
+    --paper:#FBFCFE;
+    --ink:#0B1B33;
+    --ink-2:#3A4866;
+    --line:rgba(10,35,81,.08);
+    --serif:"Cormorant Garamond", serif;
+    --sans:"Montserrat", system-ui, sans-serif;
+    --radius:22px;
+    --radius-sm:14px;
+    --shadow-card:0 30px 60px -30px rgba(10,35,81,.25), 0 10px 20px -12px rgba(10,35,81,.15);
+    --shadow-soft:0 24px 40px -28px rgba(10,35,81,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    line-height:1.6;
+    background:var(--paper);
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--sky);color:#fff}
+
+  /* ---------- TYPE SYSTEM ---------- */
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ocean);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;background:var(--ocean);display:inline-block;
+  }
+  .eyebrow.center::after{content:"";width:28px;height:1px;background:var(--ocean);display:inline-block}
+  h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:500;letter-spacing:-.01em;line-height:1.05}
+  h1{font-size:clamp(48px, 6.4vw, 92px)}
+  h2{font-size:clamp(36px, 4.4vw, 60px)}
+  h3{font-size:clamp(22px, 1.8vw, 28px)}
+  p{color:var(--ink-2)}
+  .container{max-width:1280px;margin:0 auto;padding:0 32px}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    padding:16px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{background:var(--ocean);color:#fff;box-shadow:0 12px 28px -12px rgba(32,102,176,.55)}
+  .btn-primary:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(10,35,81,.55)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6)}
+  .btn-outline{background:transparent;color:var(--navy);border-color:rgba(10,35,81,.25)}
+  .btn-outline:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+  .btn .arr{transition:transform .25s ease}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .3s ease, backdrop-filter .3s ease, border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(10,35,81,.78);
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    border-bottom-color:rgba(255,255,255,.08);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1440px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff}
+  .brand img{height:38px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+  .brand .name{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.06em;line-height:1}
+  .brand .sub{font-size:9px;letter-spacing:.32em;color:var(--sky);text-transform:uppercase;margin-top:3px;font-weight:500}
+  .nav-links{display:flex;align-items:center;gap:36px}
+  .nav-links a{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);position:relative;padding:6px 0}
+  .nav-links a:hover{color:#fff}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{background:var(--sky);color:var(--navy);padding:12px 22px;border-radius:999px;font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  .nav-cta:hover{background:#fff;color:var(--navy)}
+  .nav-cta::after{display:none !important}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;
+    background:
+      radial-gradient(80% 60% at 80% 0%, rgba(95,168,229,.18), transparent 60%),
+      radial-gradient(60% 50% at 0% 100%, rgba(32,102,176,.35), transparent 60%),
+      linear-gradient(165deg, #061a3e 0%, #0A2351 45%, #143a7b 100%);
+    color:#fff;
+    overflow:hidden;
+    padding:140px 0 100px;
+    display:flex;align-items:center;
+  }
+  .hero::before{
+    content:"";position:absolute;left:-10%;right:-10%;bottom:-5%;height:50%;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><path d='M0,120 C200,170 400,60 600,110 C800,160 1000,80 1200,130 L1200,200 L0,200 Z' fill='%235FA8E5' opacity='.06'/><path d='M0,150 C220,110 420,180 620,140 C820,100 1020,170 1200,140 L1200,200 L0,200 Z' fill='%235FA8E5' opacity='.08'/></svg>") center/cover no-repeat;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center;width:100%}
+  .hero-copy .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+    color:rgba(255,255,255,.85);
+    backdrop-filter:blur(8px);
+  }
+  .hero-copy .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(95,168,229,.25)}
+  .hero h1{color:#fff;margin:28px 0 8px;font-weight:500}
+  .hero h1 .accent{color:var(--sky);font-style:italic;font-weight:400}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.78);max-width:520px;margin:18px 0 36px;line-height:1.7}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,auto);gap:48px;
+    padding-top:32px;border-top:1px solid rgba(255,255,255,.14);
+    max-width:540px;
+  }
+  .stat .num{font-family:var(--serif);font-size:42px;font-weight:500;color:#fff;line-height:1;display:flex;align-items:baseline;gap:6px}
+  .stat .num small{font-size:18px;color:var(--sky)}
+  .stat .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:10px;font-weight:500}
+
+  /* hero collage */
+  .hero-art{position:relative;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:18px;height:580px}
+  .hero-art image-slot{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card)}
+  .hero-art .a{grid-row:1 / span 2}
+  .hero-art .float-card{
+    position:absolute;left:-46px;bottom:38px;z-index:3;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    border-radius:18px;padding:18px 22px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.4);
+    display:flex;align-items:center;gap:14px;
+    max-width:280px;
+  }
+  .float-card .ico{
+    width:42px;height:42px;border-radius:12px;background:var(--mist);display:grid;place-items:center;color:var(--ocean);flex-shrink:0;
+  }
+  .float-card .t{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--navy);line-height:1.2}
+  .float-card .s{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin-top:4px}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:32px;transform:translateX(-50%);
+    color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-cue .line{width:1px;height:48px;background:linear-gradient(to bottom, transparent, rgba(255,255,255,.4))}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{background:var(--navy);color:#fff;padding:28px 0;border-top:1px solid rgba(255,255,255,.06)}
+  .trust-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;align-items:center}
+  .trust-item{display:flex;align-items:center;gap:14px;justify-content:center}
+  .trust-item svg{color:var(--sky);flex-shrink:0}
+  .trust-item .l{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.9)}
+
+  /* ---------- SECTION HEADER ---------- */
+  section{padding:120px 0;position:relative}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 72px}
+  .sec-head h2{margin-top:18px}
+  .sec-head .accent{color:var(--ocean);font-style:italic}
+  .sec-head p{margin-top:18px;font-size:17px}
+
+  /* ---------- SERVICES ---------- */
+  #services{background:var(--pearl)}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .svc{
+    background:#fff;border-radius:var(--radius);padding:36px 28px 32px;
+    transition:transform .35s ease, box-shadow .35s ease;
+    position:relative;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .svc::before{
+    content:"";position:absolute;left:0;top:0;height:3px;width:0;
+    background:linear-gradient(90deg, var(--ocean), var(--sky));
+    transition:width .4s ease;
+  }
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
+  .svc:hover::before{width:100%}
+  .svc .ico{
+    width:64px;height:64px;border-radius:18px;
+    background:linear-gradient(135deg, var(--mist), #fff);
+    color:var(--ocean);display:grid;place-items:center;margin-bottom:24px;
+    box-shadow:inset 0 0 0 1px rgba(32,102,176,.12);
+  }
+  .svc h3{font-size:24px;margin-bottom:10px}
+  .svc p{font-size:14.5px;line-height:1.6}
+  .svc .price{margin-top:22px;padding-top:22px;border-top:1px dashed var(--line);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ocean);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .svc .price .from{color:var(--ink-2);font-weight:500}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about-img{position:relative;height:560px}
+  .about-img image-slot{border-radius:var(--radius);overflow:hidden;height:100%;box-shadow:var(--shadow-card)}
+  .about-img .badge{
+    position:absolute;right:-32px;top:48px;width:160px;height:160px;border-radius:50%;
+    background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;
+    box-shadow:0 30px 60px -20px rgba(10,35,81,.45);
+    transform:rotate(-8deg);
+  }
+  .about-img .badge .y{font-family:var(--serif);font-size:48px;line-height:1;color:var(--sky)}
+  .about-img .badge .t{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;margin-top:6px;color:rgba(255,255,255,.85);max-width:120px}
+  .about-copy .check-list{margin:28px 0 36px;display:flex;flex-direction:column;gap:14px}
+  .about-copy .check-list li{display:flex;align-items:flex-start;gap:14px;list-style:none;font-size:15.5px;color:var(--ink)}
+  .about-copy .check-list .c{
+    flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--mist);
+    display:grid;place-items:center;color:var(--ocean);margin-top:2px;
+  }
+  .about-copy .check-list .c svg{width:13px;height:13px}
+
+  /* ---------- PROCESS ---------- */
+  #process{
+    background:linear-gradient(180deg, var(--pearl) 0%, #fff 100%);
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:40px}
+  .steps::before{
+    content:"";position:absolute;left:8%;right:8%;top:42px;height:1px;
+    background:repeating-linear-gradient(90deg, var(--ocean) 0 8px, transparent 8px 16px);
+    opacity:.4;z-index:0;
+  }
+  .step{position:relative;text-align:center;padding:0 18px;z-index:1}
+  .step .num{
+    width:84px;height:84px;border-radius:50%;
+    background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;margin:0 auto 24px;
+    font-family:var(--serif);font-size:36px;color:var(--ocean);font-weight:500;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .step:hover .num{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .step h3{font-size:22px;margin-bottom:10px}
+  .step p{font-size:14px}
+
+  /* ---------- GALLERY ---------- */
+  #gallery{background:var(--navy);color:#fff;padding:120px 0}
+  #gallery .sec-head h2{color:#fff}
+  #gallery .sec-head .accent{color:var(--sky)}
+  #gallery .sec-head p{color:rgba(255,255,255,.7)}
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-template-rows:240px 240px;
+    gap:18px;
+  }
+  .gallery image-slot{border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 30px 50px -25px rgba(0,0,0,.6)}
+  .g1{grid-column:span 2;grid-row:span 2}
+  .g2{grid-column:span 2}
+  .g3{grid-column:span 2}
+  .g4{grid-column:span 2}
+  .g5{grid-column:span 2}
+
+  /* ---------- TESTIMONIALS ---------- */
+  #testimonials{background:#fff}
+  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .tst{
+    background:var(--pearl);border-radius:var(--radius);padding:36px 32px;position:relative;
+    border:1px solid var(--line);
+  }
+  .tst .quote-mark{
+    position:absolute;top:-18px;left:28px;
+    width:48px;height:48px;border-radius:50%;background:var(--ocean);color:#fff;
+    display:grid;place-items:center;font-family:var(--serif);font-size:42px;font-weight:600;line-height:.6;padding-top:8px;
+  }
+  .tst .stars{color:var(--sky);font-size:14px;letter-spacing:2px;margin-bottom:14px}
+  .tst blockquote{font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--navy);font-weight:500;margin-bottom:24px;font-style:italic}
+  .tst .who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+  .tst .avatar{width:46px;height:46px;border-radius:50%;background:var(--mist);color:var(--navy);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:18px}
+  .tst .who .n{font-weight:600;font-size:14px;color:var(--navy)}
+  .tst .who .r{font-size:12px;color:var(--ink-2);letter-spacing:.08em}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta{
+    position:relative;color:#fff;text-align:center;padding:140px 0;overflow:hidden;
+    background:linear-gradient(135deg, var(--navy) 0%, #143a7b 100%);
+  }
+  .cta::before{
+    content:"";position:absolute;inset:0;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'><path d='M0,200 Q300,120 600,200 T1200,200' stroke='%235FA8E5' stroke-width='1' fill='none' opacity='.2'/><path d='M0,240 Q300,160 600,240 T1200,240' stroke='%235FA8E5' stroke-width='1' fill='none' opacity='.15'/><path d='M0,280 Q300,200 600,280 T1200,280' stroke='%235FA8E5' stroke-width='1' fill='none' opacity='.1'/></svg>") center/cover no-repeat;
+    pointer-events:none;
+  }
+  .cta-inner{position:relative;max-width:780px;margin:0 auto;padding:0 32px}
+  .cta h2{color:#fff;margin:18px 0 18px}
+  .cta h2 .accent{color:var(--sky);font-style:italic}
+  .cta p{color:rgba(255,255,255,.75);font-size:18px;margin-bottom:42px;max-width:540px;margin-left:auto;margin-right:auto}
+  .cta .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta .eyebrow{color:var(--sky)}
+  .cta .eyebrow::before{background:var(--sky)}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{background:#040f24;color:rgba(255,255,255,.75);padding:80px 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+  .foot-brand .brand{margin-bottom:20px}
+  .foot-brand p{color:rgba(255,255,255,.6);font-size:14px;max-width:340px;line-height:1.7}
+  .foot-col h4{font-family:var(--sans);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:22px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .foot-col a, .foot-col li{color:rgba(255,255,255,.75);font-size:14px;transition:color .2s ease;display:inline-flex;align-items:center;gap:10px}
+  .foot-col a:hover{color:var(--sky)}
+  .foot-col svg{color:var(--sky);width:15px;height:15px;flex-shrink:0}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.06em}
+  .foot-bottom .legal{display:flex;gap:24px}
+
+  /* socials */
+  .socials{display:flex;gap:10px;margin-top:24px}
+  .socials a{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+    display:grid;place-items:center;color:rgba(255,255,255,.75);
+    transition:all .25s ease;
+  }
+  .socials a:hover{background:var(--sky);color:var(--navy);border-color:var(--sky);transform:translateY(-2px)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1100px){
+    .hero-inner{grid-template-columns:1fr;gap:60px}
+    .hero-art{height:520px}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:60px}
+    .about-img .badge{right:24px;top:24px}
+    .steps{grid-template-columns:repeat(2,1fr);gap:48px 0}
+    .steps::before{display:none}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,200px)}
+    .g1,.g2,.g3,.g4,.g5{grid-column:span 1;grid-row:span 1}
+    .tst-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+    .trust-inner{grid-template-columns:repeat(2,1fr);gap:18px}
+  }
+  @media (max-width: 720px){
+    .nav-links a:not(.nav-cta){display:none}
+    section{padding:80px 0}
+    .container{padding:0 22px}
+    .svc-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr;gap:24px}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-art .float-card{left:12px}
+  }
+
+  /* photo slots */
+  .photo{width:100%;height:100%;overflow:hidden;border-radius:var(--radius);position:relative;box-shadow:var(--shadow-card)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  .photo:hover img{transform:scale(1.04)}
+  .photo.sm{border-radius:var(--radius-sm)}
+
+  /* ---------- ANIMATIONS ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* utility */
+  .num-script{font-family:var(--serif);font-style:italic;color:var(--sky);margin-right:8px;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand" aria-label="Lazz Boat Services">
+      <img src="assets/logo-icon-white.png" alt="" />
+      <div>
+        <div class="name">LAZZ BOAT</div>
+        <div class="sub">Services</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot"></span>Bay Area, California</span>
+      <h1>Your boat<br />always ready<br /><span class="accent">to set sail.</span></h1>
+      <p class="lede">Premium cleaning with attention to every detail. We care for your boat as if it were our own — from deck to cabin, hull to engine.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Book Now <span class="arr">→</span></a>
+        <a href="#services" class="btn btn-ghost">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="num">500<small>+</small></div>
+          <div class="lbl">Boats Cleaned</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.9<small>★</small></div>
+          <div class="lbl">Average Rating</div>
+        </div>
+        <div class="stat">
+          <div class="num">8<small>yrs</small></div>
+          <div class="lbl">In the Bay Area</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="photo a"><img src="assets/photo-aerial.png" alt="Yacht seen from above in crystal clear waters" /></div>
+      <div class="photo"><img src="assets/photo-washing.png" alt="Professional cleaning the boat hull" /></div>
+      <div class="photo"><img src="assets/photo-sunset.png" alt="Marina at sunset" /></div>
+
+      <div class="float-card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L4 7 v6 c0 5 3.5 8 8 9 c4.5-1 8-4 8-9 V7 z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <div class="t">Satisfaction Guaranteed</div>
+          <div class="s">or we redo it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll to discover</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust">
+  <div class="container trust-inner">
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L4 6 v6 c0 5 3.5 8 8 10 c4.5-2 8-5 8-10 V6 z"/></svg>
+      <div class="l">Professionalism</div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6 M15 12h6 M9 8l-3 4 3 4 M15 8l3 4 -3 4"/><circle cx="12" cy="12" r="2"/></svg>
+      <div class="l">Trust</div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5"/></svg>
+      <div class="l">Quality</div>
+    </div>
+    <div class="trust-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 c4 5 6 8 6 11 a6 6 0 0 1 -12 0 c0-3 2-6 6-11 z"/></svg>
+      <div class="l">Care</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" data-screen-label="02 Services">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow center">Our Services</span>
+      <h2>Complete <span class="accent">care</span> for every part of your boat.</h2>
+      <p>Packages designed to maintain performance, shine, and value. Use individually or combine in a monthly maintenance plan.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ico">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 c1.5 2 3 4 3 6 a3 3 0 0 1 -6 0 c0-2 1.5-4 3-6 z"/><path d="M5 15 c1 .5 2 .5 3 0 s2-.5 3 0 s2 .5 3 0 s2-.5 3 0 s2 .5 3 0"/><path d="M5 19 c1 .5 2 .5 3 0 s2-.5 3 0 s2 .5 3 0 s2-.5 3 0 s2 .5 3 0"/></svg>
+        </div>
+        <h3>Full Wash</h3>
+        <p>Hull, deck, windows, and upholstery. Premium, biodegradable products safe for all nautical surfaces.</p>
+        <div class="price"><span class="from">Starting at</span><span>USD 280</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="ico">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 v6 a3 3 0 0 0 6 0 V3"/><path d="M9 9 v12"/><path d="M6 21 h6"/><path d="M16 5 l4 4 -8 8 -4-4 z"/></svg>
+        </div>
+        <h3>Stain Removal</h3>
+        <p>Targeted treatment for rust, oxidation, mold, and water marks. Restores the original finish.</p>
+        <div class="price"><span class="from">Starting at</span><span>USD 180</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="ico">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12 a4 4 0 0 1 8 0"/><path d="M12 3 v3 M12 18 v3 M3 12 h3 M18 12 h3"/></svg>
+        </div>
+        <h3>Polish & Wax</h3>
+        <p>Showroom shine on gelcoat and stainless steel. Protects against UV, salt, and sea spray for up to 6 months.</p>
+        <div class="price"><span class="from">Starting at</span><span>USD 420</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="ico">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 a4 4 0 0 0 -4 6 L3 17 l4 4 7-7 a4 4 0 0 0 6-4 l-3 3 -3-3 z"/></svg>
+        </div>
+        <h3>Minor Repairs</h3>
+        <p>Small scratches, paint touch-ups, and surface adjustments. Keeping your boat in flawless condition.</p>
+        <div class="price"><span class="from">Starting at</span><span>USD 220</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" data-screen-label="03 About Us">
+  <div class="container about-grid">
+    <div class="about-img">
+      <div class="photo" style="height:100%"><img src="assets/photo-pro-detailer.png" alt="Lazz Boat professional polishing the side of a boat" /></div>
+      <div class="badge">
+        <div>
+          <div class="y">8+</div>
+          <div class="t">Years of nautical excellence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <span class="eyebrow">Our Commitment</span>
+      <h2 style="margin-top:18px">Care that <span style="color:var(--ocean);font-style:italic">makes the difference.</span></h2>
+      <p style="margin-top:20px;font-size:17px">We don't treat boats as tasks. We treat every vessel as a unique piece — because that's how our clients see them. From yachts to weekend runabouts, our standard is always the same.</p>
+
+      <ul class="check-list">
+        <li><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Premium eco-friendly products.</strong> Safe for your hull and for the Bay.</div></li>
+        <li><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Certified and experienced crew.</strong> Continuous training in nautical techniques.</div></li>
+        <li><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Guaranteed results or we redo it.</strong> No fine print, no exceptions.</div></li>
+        <li><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Tailored service.</strong> We come to your marina at a time that works for you.</div></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary">Schedule a Visit <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" data-screen-label="04 Process">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow center">How It Works</span>
+      <h2>Simple, transparent, <span class="accent">start to finish.</span></h2>
+      <p>Four steps to leave your boat spotless — no complications, no budget surprises.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Request a Quote</h3>
+        <p>Tell us the model, size, and what you need. Response in under 12 hours.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Inspection & Plan</h3>
+        <p>We visit the marina, assess the condition, and design the ideal package.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Service Execution</h3>
+        <p>Our crew works efficiently, without interrupting your weekly use of the boat.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Flawless Delivery</h3>
+        <p>Joint walkthrough and maintenance tips to keep the results lasting longer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" data-screen-label="05 Gallery">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow center" style="color:var(--sky)">Gallery</span>
+      <h2>Before, during, <span class="accent">and after.</span></h2>
+      <p>A sample of our daily work in Sausalito, Tiburon, and the San Francisco marina.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="photo sm g1"><img src="assets/photo-yacht-golden.png" alt="Spotless yacht at the marina at dusk" /></div>
+      <div class="photo sm g2"><img src="assets/photo-detailer.png" alt="Lazz Boat detailer polishing the side of a boat" /></div>
+      <div class="photo sm g3"><img src="assets/photo-yacht-bright.png" alt="White yacht gleaming in the sun after a full service" /></div>
+      <div class="photo sm g4"><img src="assets/photo-washing.png" alt="Professional hull wash with nautical mitt" /></div>
+      <div class="photo sm g5"><img src="assets/photo-sunset.png" alt="Marina at sunset with clean yachts" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" data-screen-label="06 Testimonials">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow center">Who Trusts Us</span>
+      <h2>Demanding owners, <span class="accent">results that speak.</span></h2>
+    </div>
+
+    <div class="tst-grid">
+      <article class="tst">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>The boat came back looking brand new — the hull, the stainless, even the upholstery. Flawless service and always on time.</blockquote>
+        <div class="who">
+          <div class="avatar">RM</div>
+          <div>
+            <div class="n">Ricardo Marini</div>
+            <div class="r">Sausalito · Sea Ray 320</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tst">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>Attention to detail I didn't expect. They found oxidation spots that other cleaners didn't even notice.</blockquote>
+        <div class="who">
+          <div class="avatar">JL</div>
+          <div>
+            <div class="n">Jennifer Lima</div>
+            <div class="r">Tiburon · Beneteau 38</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tst">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>I signed up for the monthly plan and save time every weekend. I arrive at the marina and the boat is ready to go.</blockquote>
+        <div class="who">
+          <div class="avatar">CO</div>
+          <div>
+            <div class="n">Carlos Okamoto</div>
+            <div class="r">SF Marina · Boston Whaler</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta" data-screen-label="07 CTA">
+  <div class="cta-inner">
+    <span class="eyebrow center">Ready to set sail?</span>
+    <h2>Book your cleaning and <span class="accent">feel the Lazz standard.</span></h2>
+    <p>Response in under 12 hours. We serve the entire Bay Area — from Sausalito to Half Moon Bay.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-primary">Book Now <span class="arr">→</span></a>
+      <a href="tel:+14159198304" class="btn btn-ghost">(415) 919-8304</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer id="contact" data-screen-label="08 Contact">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand">
+          <img src="assets/logo-icon-white.png" alt="" style="height:42px" />
+          <div>
+            <div class="name" style="font-size:22px">LAZZ BOAT</div>
+            <div class="sub">Services</div>
+          </div>
+        </a>
+        <p>Premium boat cleaning in the Bay Area. Professional care, eco-friendly products, and guaranteed results — for boats that deserve the best.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4.5-7.8L21 3l-1.2 4.5A9 9 0 0 1 21 12z"/><path d="M8 10c0 4 3 7 7 7l2-2-3-2-1 1c-1 0-3-2-3-3l1-1-2-3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Full Wash</a></li>
+          <li><a href="#services">Stain Removal</a></li>
+          <li><a href="#services">Polish &amp; Wax</a></li>
+          <li><a href="#services">Minor Repairs</a></li>
+          <li><a href="#services">Monthly Plan</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14159198304"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.59 2.8.72A2 2 0 0 1 22 16.92z"/></svg>(415) 919-8304</a></li>
+          <li><a href="mailto:lazzboatservices@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>lazzboatservices@gmail.com</a></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>San Francisco, CA</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat · 8am–6pm</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div>© 2026 Lazz Boat Services · Premium Boat Cleaning</div>
+      <div class="legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Nav glass on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.svc, .step, .tst, .sec-head, .hero-copy, .hero-art, .about-img, .about-copy').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
